@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIFOW: Soft Skills Nudge</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Custom Animations */
+    .animate-fade-in-up { 
+      animation: fadeInUp 0.4s ease-out forwards; 
+    }
+    
+    @keyframes fadeInUp { 
+      from { 
+        opacity: 0; 
+        transform: translateY(12px); 
+      } 
+      to { 
+        opacity: 1; 
+        transform: translateY(0); 
+      } 
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #374151; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4B5563; }
+  </style>
+</head>
+<body class="h-screen w-full flex flex-col bg-[#1A1D21] text-gray-300 font-sans selection:bg-blue-500/30 overflow-hidden">
+  
+  <!-- Top Navigation Bar -->
+  <div class="h-10 bg-[#111316] flex items-center justify-between px-4 border-b border-gray-800">
+    <div class="flex items-center space-x-4 w-1/4">
+      <div class="flex space-x-2">
+        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+      </div>
+      <div class="flex items-center text-gray-400 space-x-3">
+        <i data-lucide="clock" class="w-4 h-4"></i>
+      </div>
+    </div>
+    
+    <div class="flex-1 max-w-2xl">
+      <div class="bg-[#2B2D31] rounded-md flex items-center px-3 py-1 border border-gray-700 hover:bg-[#313338] cursor-text">
+        <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 mr-2"></i>
+        <span class="text-sm text-gray-400 flex-1">Search TechCorp Global</span>
+      </div>
+    </div>
+
+    <div class="w-1/4 flex justify-end items-center space-x-3 text-gray-400">
+      <i data-lucide="help-circle" class="w-4.5 h-4.5"></i>
+      <div class="w-6 h-6 rounded bg-blue-600 flex items-center justify-center text-white text-xs font-bold">
+        ME
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-1 overflow-hidden">
+    <!-- Far Left Sidebar -->
+    <div class="w-[70px] bg-[#111316] flex flex-col items-center py-4 border-r border-gray-800">
+      <div class="w-10 h-10 rounded-xl bg-gray-200 mb-6 flex items-center justify-center">
+        <span class="text-black font-bold text-xl">T</span>
+      </div>
+      
+      <div class="flex flex-col space-y-6 w-full">
+        <div class="flex flex-col items-center justify-center cursor-pointer group w-full text-gray-500 hover:text-gray-300">
+          <div class="p-2 rounded-lg mb-1 group-hover:bg-[#191B1F]">
+            <i data-lucide="home" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[10px] font-medium">Home</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center cursor-pointer group w-full text-white">
+          <div class="p-2 rounded-lg mb-1 bg-[#2B2D31]">
+            <i data-lucide="message-square" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[10px] font-medium">DMs</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center cursor-pointer group w-full text-gray-500 hover:text-gray-300">
+          <div class="p-2 rounded-lg mb-1 group-hover:bg-[#191B1F]">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[10px] font-medium">Activity</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center cursor-pointer group w-full text-gray-500 hover:text-gray-300">
+          <div class="p-2 rounded-lg mb-1 group-hover:bg-[#191B1F]">
+            <i data-lucide="folder" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[10px] font-medium">Files</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center cursor-pointer group w-full text-gray-500 hover:text-gray-300">
+          <div class="p-2 rounded-lg mb-1 group-hover:bg-[#191B1F]">
+            <i data-lucide="bookmark" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[10px] font-medium">Later</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center cursor-pointer group w-full text-gray-500 hover:text-gray-300">
+          <div class="p-2 rounded-lg mb-1 group-hover:bg-[#191B1F]">
+            <i data-lucide="more-horizontal" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[10px] font-medium">More</span>
+        </div>
+      </div>
+
+      <div class="mt-auto mb-4">
+        <div class="w-10 h-10 rounded-full bg-[#2B2D31] flex items-center justify-center hover:bg-gray-700 cursor-pointer">
+          <i data-lucide="plus" class="w-5 h-5 text-gray-300"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inner Left Sidebar (DM List) -->
+    <div class="w-64 bg-[#191B1F] flex flex-col border-r border-gray-800">
+      <div class="p-4 flex items-center justify-between">
+        <h2 class="text-white font-bold text-lg flex items-center cursor-pointer">
+          Direct messages <i data-lucide="chevron-down" class="w-4 h-4 ml-1 text-gray-400"></i>
+        </h2>
+        <div class="flex space-x-2 text-gray-400">
+          <i data-lucide="filter" class="w-4.5 h-4.5 cursor-pointer hover:text-gray-200"></i>
+          <i data-lucide="edit" class="w-4.5 h-4.5 cursor-pointer hover:text-gray-200"></i>
+        </div>
+      </div>
+
+      <div class="px-4 mb-4">
+        <div class="bg-[#111316] rounded flex items-center px-2 py-1.5 border border-gray-800">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 mr-2"></i>
+          <input type="text" placeholder="Find a DM" class="bg-transparent text-sm outline-none w-full text-gray-200 placeholder-gray-500" />
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto">
+        <!-- Contact List -->
+        <div class="flex items-center px-4 py-2 hover:bg-[#2B2D31] cursor-pointer">
+          <div class="relative mr-3">
+            <img src="https://i.pravatar.cc/150?u=elena" alt="Elena Rossi" class="w-8 h-8 rounded-md" />
+            <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-[#191B1F]"></div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-baseline">
+              <h3 class="text-sm truncate text-gray-300">Elena Rossi</h3>
+              <span class="text-xs text-gray-500">8 mins</span>
+            </div>
+            <p class="text-xs truncate text-gray-400"><span class="text-gray-500 mr-1">You:</span> Can you send the Q3 deck?</p>
+          </div>
+        </div>
+
+        <div class="flex items-center px-4 py-2 hover:bg-[#2B2D31] cursor-pointer">
+          <div class="relative mr-3">
+            <img src="https://i.pravatar.cc/150?u=marcus" alt="Marcus Chen" class="w-8 h-8 rounded-md" />
+            <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-[#191B1F]"></div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-baseline">
+              <h3 class="text-sm truncate text-gray-300">Marcus Chen</h3>
+              <span class="text-xs text-gray-500">10 mins</span>
+            </div>
+            <p class="text-xs truncate text-gray-400"><span class="text-gray-500 mr-1">You:</span> Sounds good to me.</p>
+          </div>
+        </div>
+
+        <!-- Active Contact -->
+        <div class="flex items-center px-4 py-2 bg-[#1164A3] hover:bg-[#1164A3] cursor-pointer">
+          <div class="relative mr-3">
+            <img src="https://i.pravatar.cc/150?u=jordan" alt="Jordan Lee" class="w-8 h-8 rounded-md" />
+            <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-[#191B1F]"></div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-baseline">
+              <h3 class="text-sm truncate text-white font-semibold">Jordan Lee</h3>
+              <span class="text-xs text-blue-200">32 mins</span>
+            </div>
+            <p class="text-xs truncate text-blue-100"><span class="text-gray-500 mr-1">You:</span> You need to tell them it's delayed.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center px-4 py-2 hover:bg-[#2B2D31] cursor-pointer">
+          <div class="relative mr-3">
+            <img src="https://i.pravatar.cc/150?u=david" alt="David Kim" class="w-8 h-8 rounded-md" />
+            <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-[#191B1F]"></div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-baseline">
+              <h3 class="text-sm truncate text-gray-300">David Kim</h3>
+              <span class="text-xs text-gray-500">11:07</span>
+            </div>
+            <p class="text-xs truncate text-gray-400"><span class="text-gray-500 mr-1">You:</span> Approved.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Chat Area -->
+    <div class="flex-1 flex flex-col bg-[#1A1D21]">
+      
+      <!-- Chat Header -->
+      <div class="h-16 border-b border-gray-800 flex items-center justify-between px-6">
+        <div class="flex items-center cursor-pointer">
+          <img src="https://i.pravatar.cc/150?u=jordan" alt="Jordan" class="w-7 h-7 rounded-md mr-3" />
+          <h1 class="text-white font-bold flex items-center">
+            Jordan Lee
+            <span class="ml-2 text-xs font-normal text-gray-400 flex items-center bg-[#222529] px-2 py-0.5 rounded">
+              🗓️ In a meeting
+            </span>
+          </h1>
+        </div>
+        <div class="flex items-center space-x-4 text-gray-400">
+          <i data-lucide="phone" class="w-4.5 h-4.5 cursor-pointer hover:text-gray-200"></i>
+          <i data-lucide="chevron-down" class="w-4 h-4 cursor-pointer hover:text-gray-200"></i>
+          <div class="w-px h-5 bg-gray-700"></div>
+          <i data-lucide="bell" class="w-4.5 h-4.5 cursor-pointer hover:text-gray-200"></i>
+          <i data-lucide="search" class="w-4.5 h-4.5 cursor-pointer hover:text-gray-200"></i>
+          <i data-lucide="sidebar" class="w-4.5 h-4.5 cursor-pointer hover:text-gray-200"></i>
+          <i data-lucide="more-horizontal" class="w-4.5 h-4.5 cursor-pointer hover:text-gray-200"></i>
+        </div>
+      </div>
+
+      <!-- Chat Messages Scroll Area -->
+      <div class="flex-1 overflow-y-auto p-6 flex flex-col space-y-6" id="chat-scroll-area">
+        
+        <!-- Date Divider -->
+        <div class="flex items-center w-full my-4">
+          <div class="h-px bg-gray-800 flex-1"></div>
+          <span class="px-4 py-1 text-xs font-semibold text-gray-400 bg-[#1A1D21] border border-gray-800 rounded-full shadow-sm">
+            Monday, March 9th
+          </span>
+          <div class="h-px bg-gray-800 flex-1"></div>
+        </div>
+
+        <!-- Initial Message 1 -->
+        <div class="flex group">
+          <div class="w-10 h-10 rounded flex items-center justify-center bg-blue-600 text-white font-bold mr-3 flex-shrink-0 mt-0.5">ME</div>
+          <div>
+            <div class="flex items-baseline space-x-2">
+              <span class="font-bold text-gray-100">Alex (You)</span>
+              <span class="text-xs text-gray-500">1:18 PM</span>
+            </div>
+            <div class="text-gray-300 mt-1 leading-relaxed">
+              Hey Jordan, just checking in on the Q3 release. Are we still on track for Friday? The CEO already announced it to the board, so we really need to hit this milestone.
+            </div>
+          </div>
+        </div>
+
+        <!-- Initial Message 2 -->
+        <div class="flex group mt-2">
+          <img src="https://i.pravatar.cc/150?u=jordan" alt="Jordan" class="w-10 h-10 rounded mr-3 flex-shrink-0 mt-0.5" />
+          <div>
+            <div class="flex items-baseline space-x-2">
+              <span class="font-bold text-gray-100">Jordan Lee</span>
+              <span class="text-xs text-gray-500">1:25 PM</span>
+            </div>
+            <div class="text-gray-300 mt-1 leading-relaxed">
+              I'm looking at the sprint board and there's no way we hit Friday's launch. Marketing added three new tracking requirements yesterday. I don't have the bandwidth to just 'make it happen'.
+            </div>
+          </div>
+        </div>
+
+        <!-- Initial Message 3 -->
+        <div class="flex group mt-2">
+          <div class="w-10 h-10 rounded flex items-center justify-center bg-blue-600 text-white font-bold mr-3 flex-shrink-0 mt-0.5">ME</div>
+          <div>
+            <div class="flex items-baseline space-x-2">
+              <span class="font-bold text-gray-100">Alex (You)</span>
+              <span class="text-xs text-gray-500">1:28 PM</span>
+            </div>
+            <div class="text-gray-300 mt-1 leading-relaxed">
+              We have to hit Friday. The marketing tracking was in the original brief, it just wasn't prioritized. 
+            </div>
+          </div>
+        </div>
+
+        <!-- Initial Message 4 -->
+        <div class="flex group mt-2">
+          <img src="https://i.pravatar.cc/150?u=jordan" alt="Jordan" class="w-10 h-10 rounded mr-3 flex-shrink-0 mt-0.5" />
+          <div>
+            <div class="flex items-baseline space-x-2">
+              <span class="font-bold text-gray-100">Jordan Lee</span>
+              <span class="text-xs text-gray-500">1:35 PM</span>
+            </div>
+            <div class="text-gray-300 mt-1 leading-relaxed">
+              Then the CEO can code it. I'm maxed out. You need to tell them it's delayed.
+            </div>
+          </div>
+        </div>
+
+        <!-- New messages will be inserted here dynamically -->
+        <div class="h-4" id="chat-bottom-spacer"></div>
+      </div>
+
+      <!-- AI Stealth Nudge (Hidden initially) -->
+      <div id="ai-nudge" class="px-6 pb-3 hidden animate-fade-in-up">
+        <div class="bg-[#1C1F2B] border border-indigo-500/30 rounded-lg p-3 flex items-start justify-between shadow-lg shadow-indigo-900/10">
+          <div class="flex items-start space-x-3">
+            <div class="bg-indigo-500/20 p-1.5 rounded-md mt-0.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-indigo-400"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-indigo-300">Influence Coach</h4>
+              <p class="text-xs text-gray-400 mt-0.5">
+                This thread looks like a high-stakes negotiation. Want a 2-minute tactic to help unstick this without damaging the relationship?
+              </p>
+              <div class="flex items-center space-x-3 mt-2">
+                <button onclick="openModal()" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded transition-colors font-medium shadow-sm">
+                  View Tactic
+                </button>
+                <button onclick="closeNudge()" class="text-xs text-gray-500 hover:text-gray-300 transition-colors">
+                  Not Now
+                </button>
+              </div>
+            </div>
+          </div>
+          <button onclick="closeNudge()" class="text-gray-500 hover:text-gray-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Success Reinforcement (Hidden initially) -->
+      <div id="success-nudge" class="px-6 pb-3 hidden animate-fade-in-up">
+        <div class="bg-[#142A1E] border border-green-500/30 rounded-lg p-3 flex items-start justify-between shadow-lg shadow-green-900/10">
+          <div class="flex items-start space-x-3">
+            <div class="bg-green-500/20 p-1.5 rounded-md mt-0.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-green-400"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-green-400">Skill Leveled Up!</h4>
+              <p class="text-xs text-gray-300 mt-0.5">
+                Great job! By pivoting to collaborative framing, you de-escalated the situation and secured a commitment for the launch. <strong class="text-green-300">+50 Influence XP</strong>
+              </p>
+            </div>
+          </div>
+          <button onclick="closeSuccessNudge()" class="text-gray-500 hover:text-gray-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Message Input Area -->
+      <div class="px-6 pb-6">
+        <div class="border border-gray-600 rounded-lg bg-[#222529] flex flex-col overflow-hidden focus-within:border-gray-400 focus-within:ring-1 focus-within:ring-gray-400 transition-all shadow-sm">
+          
+          <!-- Toolbar -->
+          <div class="bg-[#222529] px-2 py-2 flex items-center space-x-1 border-b border-gray-700">
+            <button class="p-1.5 text-gray-400 hover:bg-gray-700 hover:text-gray-200 transition-colors rounded"><i data-lucide="bold" class="w-4 h-4"></i></button>
+            <button class="p-1.5 text-gray-400 hover:bg-gray-700 hover:text-gray-200 transition-colors rounded"><i data-lucide="italic" class="w-4 h-4"></i></button>
+            <button class="p-1.5 text-gray-400 hover:bg-gray-700 hover:text-gray-200 transition-colors rounded"><i data-lucide="strikethrough" class="w-4 h-4"></i></button>
+            <div class="w-px h-4 bg-gray-600 mx-1"></div>
+            <button class="p-1.5 text-gray-400 hover:bg-gray-700 hover:text-gray-200 transition-colors rounded"><i data-lucide="link" class="w-4 h-4"></i></button>
+            <div class="w-px h-4 bg-gray-600 mx-1"></div>
+            <button class="p-1.5 text-gray-400 hover:bg-gray-700 hover:text-gray-200 transition-colors rounded"><i data-lucide="list" class="w-4 h-4"></i></button>
+            <button class="p-1.5 text-gray-400 hover:bg-gray-700 hover:text-gray-200 transition-colors rounded"><i data-lucide="list-ordered" class="w-4 h-4"></i></button>
+            <div class="w-px h-4 bg-gray-600 mx-1"></div>
+            <button class="p-1.5 text-gray-400 hover:bg-gray-700 hover:text-gray-200 transition-colors rounded"><i data-lucide="code" class="w-4 h-4"></i></button>
+          </div>
+
+          <!-- Text Area -->
+          <div class="p-3">
+            <textarea id="message-input" class="w-full bg-transparent text-gray-200 outline-none resize-none placeholder-gray-500 text-[15px] leading-relaxed" rows="2" placeholder="Message Jordan Lee"></textarea>
+          </div>
+
+          <!-- Bottom Actions -->
+          <div class="px-3 py-2 flex justify-between items-center bg-[#222529]">
+            <div class="flex items-center space-x-2">
+              <button class="p-1.5 text-gray-400 hover:bg-gray-700 hover:text-gray-200 transition-colors bg-gray-700 rounded-full"><i data-lucide="plus" class="w-4.5 h-4.5"></i></button>
+              <button class="p-1.5 text-gray-400 hover:bg-gray-700 hover:text-gray-200 transition-colors rounded"><i data-lucide="smile" class="w-4.5 h-4.5"></i></button>
+              <button class="p-1.5 text-gray-400 hover:bg-gray-700 hover:text-gray-200 transition-colors rounded"><i data-lucide="paperclip" class="w-4.5 h-4.5"></i></button>
+              <button class="p-1.5 text-gray-400 hover:bg-gray-700 hover:text-gray-200 transition-colors rounded"><i data-lucide="mic" class="w-4.5 h-4.5"></i></button>
+              <button class="p-1.5 text-gray-400 hover:bg-gray-700 hover:text-gray-200 transition-colors rounded"><i data-lucide="video" class="w-4.5 h-4.5"></i></button>
+              <span class="text-xs text-gray-500 ml-2">Message Jordan Lee 🗓️ In a meeting</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <button class="bg-gray-700 text-gray-400 p-1.5 rounded flex items-center justify-center"><i data-lucide="chevron-down" class="w-4 h-4"></i></button>
+              <button id="send-button" onclick="sendMessage()" class="bg-[#007A5A] text-white p-1.5 px-3 rounded flex items-center justify-center hover:bg-[#148567] transition-all duration-300">
+                <i data-lucide="send" class="w-4 h-4 mr-1"></i>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 ml-1 opacity-70"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expanded Interactive Modal (Hidden initially) -->
+  <div id="coaching-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#1A1D21] border border-gray-700 w-full max-w-2xl rounded-xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-fade-in-up">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-gray-800 flex justify-between items-center bg-[#111316]">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="sparkles" class="w-4.5 h-4.5 text-indigo-400"></i>
+          <h2 class="text-lg font-bold text-gray-100">Micro-Coaching: Status Pushback</h2>
+        </div>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        
+        <!-- The Mirror -->
+        <div class="flex space-x-4">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-900/30 flex items-center justify-center border border-blue-500/30">
+            <i data-lucide="brain" class="w-4 h-4 text-blue-400"></i>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-1">1. The Mirror</h3>
+            <div class="bg-[#222529] border border-gray-700 rounded-lg p-4">
+              <p class="text-sm text-gray-300 leading-relaxed">
+                Jordan is displaying <strong class="text-blue-300 font-medium">Status Anxiety</strong>. By saying "Then the CEO can code it," they feel their professional boundaries are being bypassed. Your current draft focuses on the *deadline* rather than the *obstacle*, which will likely trigger a deeper defensive response.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Pivot -->
+        <div class="flex space-x-4">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-purple-900/30 flex items-center justify-center border border-purple-500/30">
+            <i data-lucide="arrow-right" class="w-4 h-4 text-purple-400"></i>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-1">2. The Pivot</h3>
+            <div class="bg-gradient-to-br from-[#222529] to-[#2a2438] border border-purple-500/20 rounded-lg p-4">
+              <p class="text-sm text-gray-300 mb-3">
+                Try the <strong class="text-purple-300 font-medium">Collaborative Framing</strong> technique.
+              </p>
+              <ul class="text-sm text-gray-400 space-y-2">
+                <li class="flex items-start">
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5 text-purple-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                  <span><strong>Acknowledge reality:</strong> Validate their workload first.</span>
+                </li>
+                <li class="flex items-start">
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5 text-purple-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                  <span><strong>Ask for expertise:</strong> Shift them from "blocker" to "consultant".</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Practice -->
+        <div class="flex space-x-4">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-900/30 flex items-center justify-center border border-green-500/30">
+            <i data-lucide="edit" class="w-4 h-4 text-green-400"></i>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-1">3. The Practice</h3>
+            <div class="bg-[#222529] border border-green-500/30 rounded-lg overflow-hidden focus-within:ring-1 focus-within:ring-green-500/50 transition-all">
+              <div class="bg-[#1C1F2B] px-3 py-2 border-b border-gray-700 flex justify-between items-center">
+                <span class="text-xs text-gray-400">Coached Draft</span>
+              </div>
+              <textarea id="coached-draft" class="w-full bg-transparent text-gray-200 p-3 outline-none resize-none text-sm leading-relaxed" rows="4">I hear you, Jordan. I know you're maxed out. Could you help me understand which of the new tracking requirements are the heaviest lift? Maybe we can adapt the scope to hit Friday's milestone.</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-gray-800 bg-[#111316] flex justify-end space-x-3">
+        <button onclick="closeModal()" class="px-4 py-2 text-sm text-gray-400 hover:text-gray-200 transition-colors">
+          Cancel
+        </button>
+        <button onclick="applyCoaching()" class="px-4 py-2 text-sm bg-indigo-600 hover:bg-indigo-500 text-white rounded shadow-md transition-colors flex items-center">
+          <i data-lucide="check-circle" class="w-4 h-4 mr-2"></i>
+          Copy to Draft
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize standard values
+    const initialDraft = "That's not my problem. We committed to this timeline a month ago. You need to figure it out and make it happen.";
+    
+    // DOM Elements
+    const messageInput = document.getElementById('message-input');
+    const sendButton = document.getElementById('send-button');
+    const chatScrollArea = document.getElementById('chat-scroll-area');
+    const chatSpacer = document.getElementById('chat-bottom-spacer');
+    const aiNudge = document.getElementById('ai-nudge');
+    const successNudge = document.getElementById('success-nudge');
+    const coachingModal = document.getElementById('coaching-modal');
+    const coachedDraft = document.getElementById('coached-draft');
+    
+    // Initialize icons and states on load
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      messageInput.value = initialDraft;
+      scrollToBottom();
+      
+      // Simulate AI detecting the tension
+      setTimeout(() => {
+        aiNudge.classList.remove('hidden');
+        scrollToBottom();
+      }, 1500);
+    });
+
+    // Helper functions
+    function scrollToBottom() {
+      setTimeout(() => {
+        chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
+      }, 50); // slight delay to allow rendering
+    }
+
+    function openModal() {
+      coachingModal.classList.remove('hidden');
+      coachingModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      coachingModal.classList.add('hidden');
+      coachingModal.classList.remove('flex');
+    }
+
+    function closeNudge() {
+      aiNudge.classList.add('hidden');
+    }
+
+    function closeSuccessNudge() {
+      successNudge.classList.add('hidden');
+    }
+
+    function applyCoaching() {
+      // Transfer text to main input
+      messageInput.value = coachedDraft.value;
+      
+      // Close UI elements
+      closeModal();
+      closeNudge();
+      
+      // Guide the user by highlighting the send button
+      sendButton.className = "p-1.5 px-3 rounded flex items-center justify-center transition-all duration-300 bg-green-600 hover:bg-green-500 text-white shadow-[0_0_15px_rgba(34,197,94,0.6)] animate-pulse ring-2 ring-green-400 ring-offset-2 ring-offset-[#222529] scale-105";
+    }
+
+    function sendMessage() {
+      const text = messageInput.value.trim();
+      if (!text) return;
+      
+      const currentTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      // Add user message to DOM
+      const userMessageHTML = `
+        <div class="flex group mt-2 animate-fade-in-up">
+          <div class="w-10 h-10 rounded flex items-center justify-center bg-blue-600 text-white font-bold mr-3 flex-shrink-0 mt-0.5">ME</div>
+          <div>
+            <div class="flex items-baseline space-x-2">
+              <span class="font-bold text-gray-100">Alex (You)</span>
+              <span class="text-xs text-gray-500">${currentTime}</span>
+            </div>
+            <div class="text-gray-300 mt-1 leading-relaxed">${text}</div>
+          </div>
+        </div>
+      `;
+      chatSpacer.insertAdjacentHTML('beforebegin', userMessageHTML);
+      
+      // Reset input and button states
+      messageInput.value = "";
+      sendButton.className = "bg-[#007A5A] text-white p-1.5 px-3 rounded flex items-center justify-center hover:bg-[#148567] transition-all duration-300";
+      scrollToBottom();
+
+      // Simulate stakeholder response
+      setTimeout(() => {
+        const replyTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const replyHTML = `
+          <div class="flex group mt-2 animate-fade-in-up">
+            <img src="https://i.pravatar.cc/150?u=jordan" alt="Jordan" class="w-10 h-10 rounded mr-3 flex-shrink-0 mt-0.5" />
+            <div>
+              <div class="flex items-baseline space-x-2">
+                <span class="font-bold text-gray-100">Jordan Lee</span>
+                <span class="text-xs text-gray-500">${replyTime}</span>
+              </div>
+              <div class="text-gray-300 mt-1 leading-relaxed">
+                Thanks for understanding, Alex. The advanced analytics events are definitely the heaviest lift right now. If we can descope those and add them in a fast-follow hotfix next Tuesday, I can guarantee the core features are ready for Friday's launch.
+              </div>
+            </div>
+          </div>
+        `;
+        chatSpacer.insertAdjacentHTML('beforebegin', replyHTML);
+        scrollToBottom();
+
+        // Trigger Success UI after resolution
+        setTimeout(() => {
+          successNudge.classList.remove('hidden');
+          scrollToBottom();
+        }, 800);
+        
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
